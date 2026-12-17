@@ -36,7 +36,7 @@ criterion = nn.CrossEntropyLoss()
 
 early_stop = callbacks.EarlyStopping(monitor='train_loss', patience=5)
 checkpoint = callbacks.ModelCheckpoint("checkpoints", monitor='train_loss', save_top_k=1, mode='min')
-trainer = Trainer(max_epochs=450, callbacks=[early_stop, checkpoint])
+trainer = Trainer(max_epochs=450, callbacks=[early_stop, checkpoint], precision="bf16")
 
 X_eval = torch.stack([sentence_to_ngram_bow(sentence, ngram_to_idx) for sentence in eval_df['content']])
 Y_eval = torch.tensor(eval_df['label'].tolist(), dtype=torch.long)
@@ -49,4 +49,4 @@ eval_loader = DataLoader(TensorDataset(X_eval, Y_eval), batch_size=32, shuffle=T
 
 trainer.fit(model, train_loader, eval_loader)
 
-torch.save(model.state_dict(), "model.pth")
+torch.save(model.state_dict(), "model.pt")
