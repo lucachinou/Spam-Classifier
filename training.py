@@ -34,7 +34,7 @@ model = Model(len(ngram_to_idx), 32, 2)
 optimizer = optim.Adam(model.parameters(), lr=0.001)
 criterion = nn.CrossEntropyLoss()
 
-early_stop = callbacks.EarlyStopping(monitor='train_loss', patience=5)
+early_stop = callbacks.EarlyStopping(monitor='val_loss', patience=5)
 checkpoint = callbacks.ModelCheckpoint("checkpoints", monitor='train_loss', save_top_k=1, mode='min')
 trainer = Trainer(max_epochs=450, callbacks=[early_stop, checkpoint], precision="bf16")
 
